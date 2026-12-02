@@ -7,8 +7,10 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+
 include: package:flutter_lints/flutter.yaml
 
 linter:
   rules:
     unawaited_futures: true
+    avoid_print: true

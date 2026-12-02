@@ -4,8 +4,8 @@ import 'package:provider/provider.dart';
 import '../auth/auth_model.dart';
 import '../profile/profile_screen.dart';
 import '../users/users_model.dart';
-
 import 'settings_model.dart';
+import 'widgets/city_filter.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -53,23 +53,10 @@ class SettingsScreen extends StatelessWidget {
           ),
           const Divider(),
           const SizedBox(height: 16),
-          DropdownButtonFormField<String>(
-            initialValue: settings.city ?? '',
-            decoration: const InputDecoration(
-              labelText: 'City filter',
-              border: OutlineInputBorder(),
-            ),
-            items: [
-              const DropdownMenuItem<String>(
-                value: '',
-                child: Text('All cities'),
-              ),
-              for (final city in cities)
-                DropdownMenuItem<String>(value: city, child: Text(city)),
-            ],
-            onChanged: (value) async {
-              await settings.setCity(value == '' ? null : value);
-            },
+          CityFilter(
+            cities: cities,
+            selectedCity: settings.city,
+            onChanged: settings.setCity,
           ),
           const SizedBox(height: 24),
           const Divider(),

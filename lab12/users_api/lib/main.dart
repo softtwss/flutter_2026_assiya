@@ -13,6 +13,8 @@ import 'features/users/user_repository.dart';
 import 'features/users/users_model.dart';
 import 'features/users/users_screen.dart';
 
+// import 'features/users/fakes/fake_user_repository.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -25,6 +27,11 @@ Future<void> main() async {
   final token = await store.readToken();
 
   final api = ApiClient.standard(store);
+
+  final UserRepository repo = HttpUserRepository(api);
+
+  // final UserRepository repo = FakeUserRepository();
+
   runApp(
     MultiProvider(
       providers: [
@@ -38,13 +45,15 @@ Future<void> main() async {
         ),
         ChangeNotifierProvider(create: (_) => AuthModel(store, token)),
       ],
-      child: const MyApp(),
+      child: MyApp(repo: repo),
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, required this.repo});
+
+  final UserRepository repo;
 
   @override
   Widget build(BuildContext context) {
@@ -72,11 +81,9 @@ class MyApp extends StatelessWidget {
         }
 
         return ChangeNotifierProvider(
-          create: (context) {
-            final model = UsersModel(UserRepository(context.read<ApiClient>()));
-
+          create: (_) {
+            final model = UsersModel(repo);
             unawaited(model.load());
-
             return model;
           },
           child: child,

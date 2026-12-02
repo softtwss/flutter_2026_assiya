@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'user.dart';
 import 'users_model.dart';
+import 'widgets/save_user_button.dart';
 
 class NewUserScreen extends StatefulWidget {
   const NewUserScreen({super.key});
@@ -29,6 +30,7 @@ class _NewUserScreenState extends State<NewUserScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     final model = context.read<UsersModel>();
+
     if (model.saving) return;
 
     final draft = User(
@@ -110,17 +112,7 @@ class _NewUserScreenState extends State<NewUserScreen> {
               },
             ),
             const SizedBox(height: 24),
-            FilledButton.icon(
-              onPressed: saving ? null : _save,
-              icon: saving
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.save),
-              label: Text(saving ? 'Saving...' : 'Save'),
-            ),
+            SaveUserButton(saving: saving, onSave: _save),
           ],
         ),
       ),

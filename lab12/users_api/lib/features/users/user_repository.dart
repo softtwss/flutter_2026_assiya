@@ -1,30 +1,56 @@
 import '../../core/api/api_client.dart';
 import '../../core/api/api_exception.dart';
-
 import 'user.dart';
 import 'users_cache.dart';
 
-class UserRepository {
-  UserRepository(this._api);
+typedef UsersResult = ({List<User> items, bool fromCache});
+
+abstract interface class UserRepository {
+  Future<UsersResult> getAll();
+
+  Future<User> getById(int id);
+
+  Future<User> create(User draft);
+}
+
+class HttpUserRepository implements UserRepository {
+  HttpUserRepository(this._api);
 
   final ApiClient _api;
   final UsersCache _cache = UsersCache();
 
-  Future<List<User>> _fetch() async {
-    final data = await _api.get('/users');
-
+  User _parseUser(dynamic data) {
     try {
-      return (data as List<dynamic>)
-          .map((item) => User.fromJson(item as Map<String, dynamic>))
-          .toList();
+      final json = data as Map<String, dynamic>;
+
+      final address = json['address'] as Map<String, dynamic>;
+
+      final geo = address['geo'] as Map<String, dynamic>;
+
+      if (geo['lat'] is! String) {
+        throw const BadResponseException('users: lat is not a String');
+      }
+
+      return User.fromJson(json);
     } on TypeError {
-      throw const BadResponseException();
+      throw const BadResponseException('Invalid users data');
     } on FormatException {
-      throw const BadResponseException();
+      throw const BadResponseException('Invalid users format');
     }
   }
 
-  Future<({List<User> items, bool fromCache})> getAll() async {
+  Future<List<User>> _fetch() async {
+    final data = await _api.get('/users');
+
+    if (data is! List) {
+      throw const BadResponseException('Expected a list of users');
+    }
+
+    return data.map(_parseUser).toList();
+  }
+
+  @override
+  Future<UsersResult> getAll() async {
     try {
       final fresh = await _fetch();
 
@@ -34,35 +60,23 @@ class UserRepository {
     } on NoConnectionException {
       final saved = await _cache.load();
 
-      if (saved == null) {
-        rethrow;
-      }
+      if (saved == null) rethrow;
 
       return (items: saved, fromCache: true);
     }
   }
 
+  @override
   Future<User> getById(int id) async {
     final data = await _api.get('/users/$id');
 
-    try {
-      return User.fromJson(data as Map<String, dynamic>);
-    } on TypeError {
-      throw const BadResponseException();
-    } on FormatException {
-      throw const BadResponseException();
-    }
+    return _parseUser(data);
   }
 
+  @override
   Future<User> create(User draft) async {
     final data = await _api.post('/users', draft.toJson());
 
-    try {
-      return User.fromJson(data as Map<String, dynamic>);
-    } on TypeError {
-      throw const BadResponseException();
-    } on FormatException {
-      throw const BadResponseException();
-    }
+    return _parseUser(data);
   }
 }
