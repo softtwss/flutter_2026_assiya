@@ -70,3 +70,52 @@ flutter test
 ## Conclusion
 
 The application now has a modular architecture, interchangeable repositories, reusable widgets and automated tests. The functionality developed in Practice 12 is preserved.
+## Practice 14 — Ship It
+
+### Application information
+
+- App name: Users
+- Application ID: kz.kbtu.assiya.usersapi
+- Version: 1.0.1+2
+- Custom launcher icon and splash screen
+- Signed Android release
+- Dart obfuscation and ABI-specific APKs
+- Debug-only developer host switch
+
+### Run configurations
+
+```bash
+flutter run
+flutter run --dart-define=USE_FAKES=true
+flutter run --dart-define-from-file=env/local.json
+flutter build apk --release --dart-define-from-file=env/prod.json
+```
+
+### Production build
+
+```bash
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env/prod.json
+```
+
+### Build results
+
+| Artifact | Size |
+|---|---:|
+| Debug APK | 155 MB |
+| Universal Release APK | 53.6 MB |
+| ARM64 APK | 17.9 MB |
+| ARMv7 APK | 15.1 MB |
+| x86_64 APK | 19.4 MB |
+| Android App Bundle | 52.4 MB |
+
+### Quality checks
+
+- Flutter Analyze: No issues found
+- Flutter Tests: 10/10 passed
+- Architecture layer check: passed
+- Environment variables centralized in env.dart
+
+### Download
+
+[GitHub Release v1.0.1](https://github.com/softtwss/flutter_2026_assiya/releases/tag/v1.0.1)
+
