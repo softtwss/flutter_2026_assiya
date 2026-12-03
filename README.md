@@ -172,13 +172,22 @@ bash tool/check_layers.sh
 
 ## Course Practices
 
-| Practice | Topic |
+| Practice | Source Code |
 |---|---|
-| [Practice 2](lab1/lib/week02) | Dart Domain Modeling |
-| [Practice 11](lab10/users_api) | REST API |
-| [Practice 12](lab11/users_api) | Application Development |
-| [Practice 13](lab12) | Code Quality and Architecture |
-| [Practice 14](lab13/users_api) | Ship It — Android Release |
+| Practice 1 | [Lab 0](lab0) |
+| Practice 2 | [Lab 1](lab1/lib/week02) |
+| Practice 3 | [Lab 2](lab2) |
+| Practice 4 | [Lab 3](lab3) |
+| Practice 5 | [Lab 4](lab4) |
+| Practice 6 | [Lab 5](lab5) |
+| Practice 7 | [Lab 6](lab6) |
+| Practice 8 | [Lab 7](lab7) |
+| Practice 9 | [Lab 8](lab8) |
+| Practice 10 | [Lab 9](lab9) |
+| Practice 11 | [Lab 10](lab10/users_api) |
+| Practice 12 | [Lab 11](lab11/users_api) |
+| Practice 13 | [Lab 12](lab12) |
+| Practice 14 | [Lab 13](lab13/users_api) |
 
 ---
 
